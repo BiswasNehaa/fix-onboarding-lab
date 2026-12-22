@@ -7,6 +7,19 @@ def parse_fix_excerpt(message: str) -> dict[str, str]:
     return fields
 
 
+def is_execution_report_for_order(
+    order_fields: dict[str, str],
+    report_fields: dict[str, str],
+) -> bool:
+    """Check whether an execution report has the order's client order ID."""
+    order_id = order_fields.get("11")
+    return (
+        report_fields.get("35") == "8"
+        and bool(order_id)
+        and report_fields.get("11") == order_id
+    )
+
+
 if __name__ == "__main__":
     order = "35=D|11=ORD-001|55=AAPL|54=1|38=10|40=2|44=190.00"
     fields = parse_fix_excerpt(order)
@@ -14,3 +27,8 @@ if __name__ == "__main__":
     print(f"Order ID: {fields['11']}")
     print(f"Symbol: {fields['55']}")
     print(f"Quantity: {fields['38']}")
+
+    report = "35=8|11=ORD-001|150=0|39=0|14=0"
+    report_fields = parse_fix_excerpt(report)
+    matches_order = is_execution_report_for_order(fields, report_fields)
+    print(f"Execution report matches order: {matches_order}")
