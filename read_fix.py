@@ -39,3 +39,9 @@ if __name__ == "__main__":
     report_fields = parse_fix_excerpt(report)
     matches_order = is_execution_report_for_order(fields, report_fields)
     print(f"Execution report matches order: {matches_order}")
+
+    partial_fill = "35=8|11=ORD-001|150=F|39=1|14=3|151=7"
+    fill_fields = parse_fix_excerpt(partial_fill)
+    if is_execution_report_for_order(fields, fill_fields):
+        print(f"Shares filled so far: {fill_fields['14']}")
+        print(f"Shares still waiting: {fill_fields['151']}")

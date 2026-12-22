@@ -21,6 +21,8 @@ Quantity: 10
 Order type: Limit
 Limit price: 190.00
 Execution report matches order: True
+Shares filled so far: 3
+Shares still waiting: 7
 ```
 
 The script reads fields in `tag=value` form. For example, `11=ORD-001` gives the client's order ID, which can also appear in the broker's reply so the client knows which order the reply belongs to. The sample uses `|` between fields for readability; messages sent over a FIX connection use a nonprinting separator called SOH.
