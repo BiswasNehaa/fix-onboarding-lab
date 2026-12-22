@@ -28,6 +28,13 @@ if __name__ == "__main__":
     print(f"Symbol: {fields['55']}")
     print(f"Quantity: {fields['38']}")
 
+    order_type = fields.get("40")
+    if order_type == "2":
+        print("Order type: Limit")
+        print(f"Limit price: {fields.get('44', 'missing')}")
+    elif order_type == "1":
+        print("Order type: Market")
+
     report = "35=8|11=ORD-001|150=0|39=0|14=0"
     report_fields = parse_fix_excerpt(report)
     matches_order = is_execution_report_for_order(fields, report_fields)
